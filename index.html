@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blendito Cookies — Inovação que nutre, com sabor e propósito</title>
+<meta name="description" content="Cookie recheado de brigadeiro de banana verde, feito com aveia, trigo e casca de maracujá. Conheça a história, os ingredientes e o propósito do Blendito.">
+<meta name="theme-color" content="#2f5e1a">
+<meta property="og:title" content="Blendito Cookies">
+<meta property="og:description" content="Inovação que nutre, com sabor e propósito.">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍪%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --folha:#2f5e1a; --musgo:#4f7a24; --maracuja:#f5b81c; --creme:#f7efdd; --cacau:#4a2a14; --areia:#ecdfc2;
+  --titulo:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --texto:"Lora",Georgia,serif;
+  --pad:clamp(1.25rem,5vw,4rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--cacau);font:400 1.0625rem/1.65 var(--texto);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0)}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.08;color:var(--folha);text-wrap:balance}
+h2{font-size:clamp(2rem,6.2vw,3.6rem);letter-spacing:-.01em}
+h3{font-size:1.3rem}
+p{max-width:58ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maracuja);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:var(--pad)}
+section{position:relative}
+
+/* ---------- HERO ---------- */
+.hero{padding:calc(1.5rem + env(safe-area-inset-top,0)) 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:1.5rem;align-items:center}
+.hero-logo{width:min(78%,420px);margin-inline:auto;transform-origin:50% 100%}
+.hero-copy{text-align:center}
+.hero-copy h1{font-size:clamp(1.9rem,6.4vw,3.2rem);margin-bottom:.8rem}
+.hero-copy p{margin-inline:auto;font-style:italic;font-size:1.15rem}
+.hero-cta{display:inline-flex;margin-top:1.4rem;gap:.6rem;align-items:center;background:var(--folha);color:var(--creme);font:600 1.05rem var(--titulo);padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s}
+.hero-cta:hover{background:var(--cacau);transform:translateY(-2px)}
+.arco{position:relative;width:min(100%,430px);margin-inline:auto;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--areia);box-shadow:0 0 0 8px var(--creme),0 0 0 11px var(--maracuja)}
+.arco video{width:100%;height:100%;object-fit:cover;object-position:48% 55%}
+.som{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(247,239,221,.92);color:var(--folha);cursor:pointer;display:grid;place-items:center}
+.som svg{width:22px;height:22px}
+.som .on{display:none}.som[aria-pressed=true] .on{display:block}.som[aria-pressed=true] .off{display:none}
+.onda{display:block;width:100%;height:auto;margin-top:2rem}
+
+/* entrada única do hero */
+@media (prefers-reduced-motion:no-preference){
+  .hero-logo{animation:cai .9s cubic-bezier(.3,1.5,.5,1) both}
+  .hero-copy h1,.hero-copy p,.hero-cta{animation:sobe .7s .55s ease-out both}
+  .hero-copy p{animation-delay:.7s}.hero-cta{animation-delay:.85s}
+  .arco{animation:abre 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes cai{from{opacity:0;transform:translateY(-40px) scale(.9) rotate(-3deg)}to{opacity:1;transform:none}}
+  @keyframes sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes abre{from{clip-path:inset(100% 0 0 0 round 999px)}to{clip-path:inset(0 round 999px 999px 28px 28px)}}
+}
+@media (min-width:860px){
+  .hero{padding-top:2.5rem}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:3rem}
+  .hero-copy{text-align:left}.hero-copy p{margin-inline:0}
+  .hero-logo{margin-inline:0;width:min(100%,470px)}
+}
+
+/* ---------- MANIFESTO ---------- */
+.manifesto{background:var(--folha);color:var(--creme);padding:clamp(3.5rem,10vw,7rem) 0}
+.manifesto h2{color:var(--creme);max-width:18ch}
+.manifesto h2 em{font-style:normal;color:var(--maracuja)}
+.manifesto p{margin-top:1.4rem;font-size:1.15rem;color:#efe6cf}
+.manifesto .grid{display:grid;gap:2rem}
+@media (min-width:860px){.manifesto .grid{grid-template-columns:1.2fr 1fr;align-items:end;gap:4rem}}
+
+/* ---------- INGREDIENTES ---------- */
+.ing{padding:clamp(3.5rem,9vw,6.5rem) 0}
+.ing header{margin-bottom:2rem}
+.ing header p{margin-top:.8rem}
+.cena{position:relative;border-radius:26px;overflow:hidden;background:var(--areia);aspect-ratio:16/9;box-shadow:0 18px 40px -22px rgba(74,42,20,.55)}
+.cena img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.dot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:var(--maracuja);color:var(--cacau);font:700 1.2rem var(--titulo);cursor:pointer;box-shadow:0 0 0 4px rgba(247,239,221,.85)}
+.dot[aria-selected=true]{background:var(--folha);color:var(--creme);transform:scale(1.12)}
+@media (prefers-reduced-motion:no-preference){
+  .dot{transition:transform .2s,background .2s}
+  .dot:not([aria-selected=true])::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--maracuja);animation:pulsa 2.2s infinite}
+  @keyframes pulsa{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+}
+.painel{margin-top:1.2rem;background:#fff9ea;border-radius:22px;padding:1.5rem 1.5rem 1.6rem;border-left:8px solid var(--maracuja);min-height:11.5rem}
+.painel h3{margin-bottom:.5rem}
+.painel .tag{display:inline-block;margin-top:.9rem;background:var(--areia);border-radius:999px;padding:.25rem .85rem;font:500 .9rem var(--titulo);color:var(--folha)}
+@media (min-width:860px){.painel{min-height:9rem;max-width:760px}}
+
+/* ---------- RECHEIO ---------- */
+.recheio{background:var(--maracuja);padding:clamp(3.5rem,9vw,6rem) 0;overflow:hidden}
+.recheio .wrap{display:grid;gap:2.5rem;align-items:center}
+.recheio img{width:min(100%,440px);margin-inline:auto;border-radius:32px;transform:rotate(-2.5deg);box-shadow:0 22px 40px -20px rgba(74,42,20,.7)}
+.recheio h2{color:var(--cacau)}
+.recheio p{margin-top:1rem;color:var(--cacau)}
+.fatos{list-style:none;padding:0;margin-top:1.5rem;display:grid;gap:.7rem}
+.fatos li{display:flex;gap:.8rem;align-items:flex-start;font-weight:500}
+.fatos svg{flex:none;width:26px;height:26px;margin-top:.15rem}
+@media (min-width:860px){.recheio .wrap{grid-template-columns:.9fr 1.1fr;gap:4.5rem}}
+
+/* ---------- EMPRESA ---------- */
+.empresa{padding:clamp(3.5rem,9vw,6.5rem) 0}
+.empresa .wrap{display:grid;gap:2rem;max-width:860px}
+.empresa p+p{margin-top:1rem}
+.citacao{font:italic 500 clamp(1.4rem,4.4vw,2rem)/1.3 var(--texto);color:var(--folha);border-left:6px solid var(--maracuja);padding-left:1.1rem;max-width:30ch}
+
+/* ---------- EMBALAGEM ---------- */
+.emb{background:var(--areia);padding:clamp(3.5rem,9vw,6.5rem) 0}
+.emb .wrap{display:grid;gap:2.5rem;align-items:center}
+.emb img{width:100%;max-width:560px;margin-inline:auto;filter:drop-shadow(0 24px 20px rgba(74,42,20,.35))}
+.emb ul{list-style:none;padding:0;margin-top:1.4rem;display:grid;gap:.9rem}
+.emb li{padding-left:1.9rem;position:relative}
+.emb li::before{content:"";position:absolute;left:0;top:.45rem;width:1rem;height:1rem;border-radius:2px 90% 2px 90%;background:var(--musgo)}
+.emb b{font-family:var(--titulo);font-weight:600;color:var(--folha)}
+@media (min-width:860px){.emb .wrap{grid-template-columns:1.05fr .95fr;gap:4rem}}
+
+/* ---------- FINAL ---------- */
+.final{background:var(--folha);color:var(--creme);text-align:center;padding:clamp(4rem,11vw,7.5rem) 0 calc(3rem + env(safe-area-inset-bottom,0))}
+.final img{width:min(70%,320px);margin:0 auto 1.8rem;filter:brightness(0) invert(.93) sepia(.25)}
+.final h2{color:var(--creme);margin-inline:auto;max-width:16ch}
+.final p{margin:1rem auto 0;color:#efe6cf}
+.acoes{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:2rem}
+.btn{font:600 1.05rem var(--titulo);padding:.85rem 1.5rem;border-radius:999px;border:2px solid var(--maracuja);background:var(--maracuja);color:var(--cacau);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.vazado{background:transparent;color:var(--creme)}
+.rodape{margin-top:3.5rem;font-size:.9rem;color:#cfd8b8;max-width:60ch;margin-inline:auto}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <img class="hero-logo" src="assets/logo.png" alt="Blendito Cookies" width="900" height="487">
+      <h1>Inovação que nutre, com sabor e propósito.</h1>
+      <p>Um cookie recheado de brigadeiro de banana verde, com farinha da casca do maracujá, aveia e trigo.</p>
+      <a class="hero-cta" href="#ingredientes">Conheça o Blendito</a>
+    </div>
+    <div class="arco">
+      <video id="video" src="assets/video.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Uma senhora abre a caixa de Blendito Cookies e sorri"></video>
+      <button class="som" id="som" aria-pressed="false" aria-label="Ligar o som do vídeo">
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+    </div>
+  </div>
+  <svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C180 90 360 0 600 30s420 70 640 20c90-20 150-30 200-20v60H0z" fill="#2f5e1a"/></svg>
+</header>
+
+<main>
+<section class="manifesto">
+  <div class="wrap grid">
+    <h2>Parte do fruto que seria <em>descartada</em> virou farinha.</h2>
+    <p>O Blendito nasceu de uma pergunta simples: dá para fazer um cookie gostoso aproveitando o que costuma sobrar? A casca do maracujá, a banana verde e a aveia responderam que sim — e o resultado cabe na palma da mão.</p>
+  </div>
+</section>
+
+<section class="ing" id="ingredientes">
+  <div class="wrap">
+    <header>
+      <h2>Toque nos pontos e descubra o que há no cookie.</h2>
+      <p>Três ingredientes principais trazem fibras para dentro de um snack que parece indulgência.</p>
+    </header>
+    <div class="cena" id="cena" role="tablist" aria-label="Ingredientes do Blendito">
+      <img src="assets/cena.jpg" alt="Cookies Blendito ao lado de maracujá, bananas verdes, aveia e trigo" loading="lazy" width="1600" height="900">
+      <button class="dot" role="tab" aria-selected="true" aria-controls="painel" data-i="0" style="left:44.6%;top:58%" aria-label="Casca de maracujá">1</button>
+      <button class="dot" role="tab" aria-selected="false" aria-controls="painel" data-i="1" style="left:55%;top:48%" aria-label="Banana verde">2</button>
+      <button class="dot" role="tab" aria-selected="false" aria-controls="painel" data-i="2" style="left:35.7%;top:69%" aria-label="Aveia">3</button>
+      <button class="dot" role="tab" aria-selected="false" aria-controls="painel" data-i="3" style="left:56%;top:80%" aria-label="Recheio">4</button>
+    </div>
+    <div class="painel" id="painel" role="tabpanel" aria-live="polite">
+      <h3 id="p-t"></h3>
+      <p id="p-d"></p>
+      <span class="tag" id="p-g"></span>
+    </div>
+  </div>
+</section>
+
+<section class="recheio">
+  <div class="wrap">
+    <img src="assets/pacote.jpg" alt="Pacote de Blendito Cookies com cookies partidos mostrando o recheio de brigadeiro" loading="lazy" width="720" height="720">
+    <div>
+      <h2>O recheio que ninguém espera de um cookie com fibras.</h2>
+      <p>Por dentro, brigadeiro cremoso feito com biomassa de banana verde e leite vegetal. Por fora, uma massa de mix de farinhas com textura de cookie de verdade.</p>
+      <ul class="fatos">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2f5e1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-9 5-15 16-16 0 11-6 16-16 16z"/><path d="M4 20 14 10"/></svg>Fonte de fibras, de origem vegetal</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2f5e1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8 4 4M17 8l3-4M12 3v4"/><circle cx="12" cy="14" r="7"/></svg>Upcycling alimentar: aproveita a casca do maracujá</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2f5e1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>Feito com propósito, em porções práticas de 70 g</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="empresa">
+  <div class="wrap">
+    <h2>O nome vem da mistura.</h2>
+    <p class="citacao">Blendito: o blend de farinhas que faz do cookie o que ele é.</p>
+    <div>
+      <p>A Blendito Cookies nasceu no Departamento de Engenharia de Alimentos da UFRN, em Natal, com uma proposta de inovação para o mercado de panificação: unir sabor, praticidade e ingredientes que fazem bem ao planeta e ao prato.</p>
+      <p>Cookies recheados são os que mais crescem entre os biscoitos no Brasil, mas ainda há poucas opções com fibras e ingredientes funcionais. É nesse espaço que o Blendito quer estar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="emb">
+  <div class="wrap">
+    <img src="assets/caixa.webp" alt="Caixa de Blendito Cookies em verde, amarelo e creme, com a indicação Abra aqui" loading="lazy" width="1100" height="617">
+    <div>
+      <h2>Uma caixa pensada do começo ao fim.</h2>
+      <ul>
+        <li><b>Abre fácil.</b> A aba indica onde puxar, sem esforço e sem tesoura.</li>
+        <li><b>Chega inteiro.</b> Uma divisória central mantém os cookies no lugar durante o transporte.</li>
+        <li><b>Protege da gordura.</b> Papel-manteiga por dentro evita que o recheio marque a caixa.</li>
+        <li><b>Pode ser reciclada.</b> Papel-cartão sem plastificação: separe os componentes e descarte no lixo reciclável.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="final">
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Blendito Cookies" width="900" height="487" loading="lazy">
+    <h2>Gostou? Conta pra alguém.</h2>
+    <p>Compartilhe o Blendito com quem gosta de cookie, de fibras ou das duas coisas.</p>
+    <div class="acoes" id="acoes">
+      <button class="btn" id="compartilhar" type="button">Compartilhar esta página</button>
+    </div>
+    <p class="rodape">Projeto acadêmico de inovação — Engenharia de Alimentos, UFRN. Imagens ilustrativas. Consulte a embalagem para a lista completa de ingredientes e informações nutricionais.</p>
+  </div>
+</footer>
+
+<script>
+/* Edite aqui: preencha para exibir os botões de contato */
+const LINKS = { instagram: "", whatsapp: "" };
+
+/* Ingredientes */
+const ING = [
+  { t:"Farinha da casca de maracujá", d:"Feita com a casca, a parte do fruto que costuma ir para o lixo. Traz fibras solúveis e insolúveis para a massa.", g:"Upcycling alimentar" },
+  { t:"Biomassa de banana verde", d:"Fonte de amido resistente, que age como prebiótico. Aqui ela vira a base do brigadeiro do recheio.", g:"Prebiótico" },
+  { t:"Aveia", d:"Rica em beta-glucanas, um tipo de fibra. Completa o blend com trigo e maracujá e dá corpo à massa.", g:"Fibras" },
+  { t:"Brigadeiro com leite vegetal", d:"O recheio cremoso combina a biomassa de banana verde com leite vegetal de coco, para um sabor de brigadeiro sem abrir mão do propósito.", g:"Cremoso por dentro" }
+];
+const dots=[...document.querySelectorAll('.dot')], T=document.getElementById('p-t'), D=document.getElementById('p-d'), G=document.getElementById('p-g');
+function pick(i){
+  dots.forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+  T.textContent=ING[i].t; D.textContent=ING[i].d; G.textContent=ING[i].g;
+}
+dots.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i)));
+pick(0);
+
+/* Som do vídeo */
+const v=document.getElementById('video'), som=document.getElementById('som');
+som.addEventListener('click',()=>{ v.muted=!v.muted; som.setAttribute('aria-pressed',!v.muted); som.setAttribute('aria-label',v.muted?'Ligar o som do vídeo':'Desligar o som do vídeo'); if(!v.muted) v.play().catch(()=>{}); });
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduz){ v.removeAttribute('autoplay'); v.pause(); }
+/* Pausa o vídeo fora da tela para poupar bateria e dados */
+new IntersectionObserver(([e])=>{ if(reduz) return; e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); },{threshold:.2}).observe(v);
+
+/* Paralaxe suave na foto dos ingredientes */
+const cena=document.getElementById('cena'), foto=cena.querySelector('img');
+if(!reduz){
+  let ticking=false;
+  addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{
+    const r=cena.getBoundingClientRect(), p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+    foto.style.transform='translateY('+(p*-5).toFixed(2)+'%)'; ticking=false; }); },{passive:true});
+}
+
+/* Botões de contato e compartilhar */
+const acoes=document.getElementById('acoes');
+const add=(txt,href)=>{ const a=document.createElement('a'); a.className='btn vazado'; a.href=href; a.target='_blank'; a.rel='noopener'; a.textContent=txt; acoes.appendChild(a); };
+if(LINKS.instagram) add('Instagram',LINKS.instagram);
+if(LINKS.whatsapp) add('Falar no WhatsApp',LINKS.whatsapp);
+const cb=document.getElementById('compartilhar');
+cb.addEventListener('click',async()=>{
+  const dados={ title:'Blendito Cookies', text:'Inovação que nutre, com sabor e propósito.', url:location.href };
+  try{ if(navigator.share){ await navigator.share(dados); } else { await navigator.clipboard.writeText(location.href); cb.textContent='Link copiado'; setTimeout(()=>cb.textContent='Compartilhar esta página',2200); } }catch(e){}
+});
+</script>
+</body>
+</html>
