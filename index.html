@@ -131,36 +131,167 @@ section{position:relative}
 .rodape{margin-top:3.5rem;font-size:.9rem;color:#cfd8b8;max-width:60ch;margin-inline:auto}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== V2: rolagem animada ===== */
+.prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--maracuja);transform:scaleX(0);transform-origin:0 50%;z-index:50}
+.manifesto h2 em{background:linear-gradient(var(--maracuja),var(--maracuja)) no-repeat 0 62%/0 4px;transition:background-size 1s .3s}
+.manifesto.vis h2 em{background-size:100% 4px}
+.manifesto p .w{opacity:.28;transition:opacity .3s}.manifesto p .w.on{opacity:1}
+.jorn{height:420vh;background:var(--creme)}
+.j-palco{position:sticky;top:0;height:100vh;display:grid;align-content:center;gap:1.5rem;padding:1.5rem var(--pad);max-width:1120px;margin-inline:auto}
+.j-lente{width:min(72vw,44vh);aspect-ratio:1;border-radius:50%;margin-inline:auto;background:var(--areia) url(assets/cena.jpg) no-repeat;background-size:360%;border:8px solid var(--maracuja);box-shadow:0 22px 40px -22px rgba(74,42,20,.6);transition:background-position .9s cubic-bezier(.3,.7,.2,1)}
+.j-textos{display:grid;text-align:center}
+.passo{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
+.passo.on{opacity:1;transform:none;pointer-events:auto}
+.passo h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:.6rem}.passo p{margin-inline:auto}
+.j-tit{font:600 1.05rem var(--titulo);color:var(--musgo);text-align:center}
+@media (min-width:860px){.j-palco{grid-template-columns:1fr 1fr;align-items:center;gap:4rem}.j-lente{width:min(100%,60vh);order:2}.j-textos{text-align:left}.passo p{margin-inline:0}.j-tit{grid-column:1/-1;text-align:left;align-self:end}}
+.abre{height:260vh;background:var(--areia)}
+.palco{position:sticky;top:0;height:100vh;display:grid;place-content:center;justify-items:center;gap:1.2rem;padding:1rem;text-align:center}
+.caixa-wrap{position:relative;width:min(94vw,980px,150vh);aspect-ratio:16/9}
+.caixa-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform,opacity}
+.c-aberta{opacity:0}
+.palco h2{font-size:clamp(1.8rem,5vw,3.2rem)}.palco p{margin-inline:auto}
+.recheio::before,.final::before{content:"";position:absolute;left:0;right:0;top:-1px;height:clamp(28px,5vw,60px);background-size:100% 100%;background-repeat:no-repeat}
+.recheio::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v22c-120 38-240 38-360 8S840 0 720 22 480 58 360 38 120 0 0 30z' fill='%23f7efdd'/%3E%3C/svg%3E")}
+.final::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v30c-120-30-240-30-360 0S840 52 720 30 480 0 360 22 120 52 0 22z' fill='%23ecdfc2'/%3E%3C/svg%3E")}
+.final{position:relative}
+@media (prefers-reduced-motion:reduce){.jorn,.abre{height:auto}.j-palco,.palco{position:static;height:auto;padding-block:3.5rem}.j-lente{display:none}.passo{grid-area:auto;opacity:1;transform:none;margin-bottom:2rem}.j-textos{display:block}.c-fech{display:none}.c-aberta{opacity:1}.manifesto p .w{opacity:1}.prog{display:none}}
+
+/* ===== V3 ===== */
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.faixa{background:var(--maracuja);color:var(--cacau);overflow:hidden;white-space:nowrap;padding:.9rem 0;border-block:3px solid var(--cacau)}
+.faixa div{display:inline-block;font:600 clamp(1.3rem,3.6vw,2.2rem) var(--titulo);animation:desliza 26s linear infinite}
+.faixa span{margin:0 1.4rem}.faixa i{font-style:normal;color:var(--folha)}
+@keyframes desliza{to{transform:translateX(-50%)}}
+.manifesto,.final{position:relative;overflow:hidden}
+.manifesto h2{font-size:clamp(2.2rem,5.6vw,4rem)}.final h2{font-size:clamp(2.2rem,6vw,4.2rem)}
+.fl{position:absolute;width:clamp(60px,10vw,120px);opacity:.9;pointer-events:none;will-change:transform}
+.cenav{height:240vh;background:#2a1a0d}
+.cv-palco{position:sticky;top:0;height:100vh;overflow:hidden}
+.cv-palco video{width:100%;height:100%;object-fit:cover;display:block}
+.cv-palco::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(42,26,13,.85),transparent 55%)}
+.cv-leg{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(2rem,8vh,5rem);color:var(--creme);max-width:720px}
+.cv-leg h2{color:var(--creme);font-size:clamp(2.2rem,7vw,4.6rem)}.cv-leg h2 em{font-style:normal;color:var(--maracuja)}
+.cv-leg p{color:#f3e7cf;margin-top:.6rem;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.faixa div{animation:none}.cenav{height:auto}.cv-palco{position:relative;height:70vh}.fl{display:none}}
+
+/* ===== V4 ===== */
+.emp-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:26px;box-shadow:0 18px 40px -22px rgba(74,42,20,.55)}
+.emb img{filter:none;border-radius:26px;max-width:620px;box-shadow:0 18px 40px -22px rgba(74,42,20,.55)}
+.recheio img{aspect-ratio:4/5;object-fit:cover}
+.band{position:relative;background:#e9e2b8;line-height:0}
+.band img{width:100%;height:clamp(300px,46vw,560px);object-fit:cover;object-position:62% 70%}
+.band h2{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:min(88%,14ch);text-align:center;line-height:1.05;font-size:clamp(2rem,5.4vw,4rem);text-shadow:0 2px 18px rgba(247,239,221,.7)}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(28px,5vw,60px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V30c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0V60z' fill='%232f5e1a'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.final::before{display:none}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+
+/* ===== V6: jornada ===== */
+.j-col{display:grid;gap:.9rem;align-content:center}
+.j-tit{display:inline-block;justify-self:start;background:var(--folha);color:var(--creme);font:600 .9rem var(--titulo);letter-spacing:.04em;padding:.35rem .9rem;border-radius:999px;text-align:left}
+.j-num{display:flex;align-items:baseline;gap:.5rem;font-family:var(--titulo);color:var(--musgo)}
+.j-num b{font-size:clamp(3.4rem,10vw,6.4rem);line-height:.9;color:var(--maracuja);-webkit-text-stroke:2px var(--folha);paint-order:stroke fill}
+.j-textos{text-align:left}.passo p{margin-inline:0}
+.chip{display:inline-block;margin-top:1rem;background:var(--areia);border-radius:999px;padding:.3rem .95rem;font:500 .92rem var(--titulo);color:var(--folha)}
+.j-nav{list-style:none;padding:0;margin-top:.4rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.j-nav button{border:2px solid var(--maracuja);background:transparent;color:var(--folha);font:600 .9rem var(--titulo);padding:.35rem .95rem;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.j-nav button.on{background:var(--maracuja);color:var(--cacau)}
+.j-lente{position:relative;order:-1}
+.j-lente::before{content:"";position:absolute;inset:-26px;border-radius:50%;border:3px dashed var(--musgo);opacity:.55;animation:gira 50s linear infinite}
+.j-lente.pop{animation:pop .7s cubic-bezier(.3,.9,.3,1.2)}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes pop{40%{transform:scale(.94)}}
+@media (min-width:860px){.j-lente{order:2}.j-palco{gap:5rem}}
+@media (max-width:859px){.j-lente{width:min(58vw,32vh)}.j-num b{font-size:3.2rem}.j-palco{gap:1rem;align-content:center}.passo h2{font-size:1.7rem}.j-nav button{padding:.25rem .7rem;font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.j-nav,.j-num{display:none}.j-lente::before{animation:none}.j-col{display:block}.chip{margin-bottom:1rem}}
+
+/* ===== V7: fotos na lente ===== */
+.j-lente{background:var(--areia);transition:none}
+.j-fotos{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.j-fotos img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .7s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.j-fotos img.on{opacity:1;transform:scale(1)}
+
+/* ===== V8: hero cinematográfico ===== */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;background:#17300c;color:var(--creme);padding:calc(2rem + env(safe-area-inset-top,0)) 0 4.5rem}
+.hero .wrap{position:relative;z-index:2}
+.hero .onda{display:none}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,40,9,.92) 0%,rgba(18,40,9,.72) 48%,rgba(18,40,9,.35) 100%),linear-gradient(0deg,rgba(18,40,9,.7),transparent 35%)}
+.hero-bg i,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
+.hero-bg i{opacity:0;animation:kb 21s linear infinite}
+.hero-bg i:nth-child(2){animation-delay:7s}.hero-bg i:nth-child(3){animation-delay:14s}
+.hero-bg video{opacity:0;transition:opacity 1.2s}.hero-bg video.ok{opacity:1}
+@keyframes kb{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
+.hero-logo{filter:brightness(0) invert(.93) sepia(.25);width:min(62%,300px);margin:0 auto 1.4rem}
+.hero-eye{font:600 .85rem var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--maracuja);margin-bottom:1rem}
+.hero-copy h1{color:var(--creme);font-size:clamp(2.3rem,7vw,4.4rem)}.hero-copy h1 em{font-style:normal;color:var(--maracuja)}
+.hero-copy p:not(.hero-eye){color:#f3e7cf}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.4rem}.hero-btns .hero-cta{margin-top:0}
+.hero .hero-cta{background:var(--maracuja);color:var(--cacau)}.hero .hero-cta:hover{background:var(--creme)}
+.hero .hero-cta.ghost{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 2px rgba(247,239,221,.7)}.hero .hero-cta.ghost:hover{background:rgba(247,239,221,.15)}
+.arco{box-shadow:0 0 0 6px rgba(247,239,221,.9),0 0 0 9px var(--maracuja),0 30px 60px -20px rgba(0,0,0,.6)}
+.cue{position:absolute;z-index:3;left:50%;bottom:1.4rem;transform:translateX(-50%);width:26px;height:44px;border:2px solid rgba(247,239,221,.8);border-radius:14px}
+.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--maracuja);animation:rola 1.8s infinite}
+@keyframes rola{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+@media (min-width:860px){.hero-copy{text-align:left}.hero-logo{margin-inline:0}.hero-btns{justify-content:flex-start}.hero .wrap{grid-template-columns:1.15fr .85fr}}
+@media (max-width:859px){.arco{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-bg i{animation:none}.hero-bg i:first-child{opacity:1}.hero-bg video{display:none}.cue span{animation:none}}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div>
 
 <header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <i style="background-image:url(assets/cena.jpg)"></i><i style="background-image:url(assets/final.webp)"></i><i style="background-image:url(assets/embalagem.webp)"></i>
+    <video id="hv" autoplay muted loop playsinline preload="auto"><source src="assets/hero-video.mp4" type="video/mp4"></video>
+  </div>
   <div class="wrap">
     <div class="hero-copy">
       <img class="hero-logo" src="assets/logo.png" alt="Blendito Cookies" width="900" height="487">
-      <h1>Inovação que nutre, com sabor e propósito.</h1>
+      <p class="hero-eye">Engenharia de Alimentos · UFRN</p>
+      <h1>Inovação que nutre, com sabor e <em>propósito.</em></h1>
       <p>Um cookie recheado de brigadeiro de banana verde, com farinha da casca do maracujá, aveia e trigo.</p>
-      <a class="hero-cta" href="#ingredientes">Conheça o Blendito</a>
+      <div class="hero-btns"><a class="hero-cta" href="#ingredientes">Conheça o Blendito</a><a class="hero-cta ghost" href="#jornada">Veja de onde vem</a></div>
     </div>
     <div class="arco">
-      <video id="video" src="assets/video.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Uma senhora abre a caixa de Blendito Cookies e sorri"></video>
-      <button class="som" id="som" aria-pressed="false" aria-label="Ligar o som do vídeo">
-        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-      </button>
+      <img src="assets/hero.webp" alt="Pacote de Blendito Cookies ao lado de cookies recheados, maracujá e aveia" width="720" height="720" fetchpriority="high">
     </div>
   </div>
+  <a class="cue" href="#jornada" aria-label="Role para continuar"><span></span></a>
   <svg class="onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C180 90 360 0 600 30s420 70 640 20c90-20 150-30 200-20v60H0z" fill="#2f5e1a"/></svg>
 </header>
 
 <main>
-<section class="manifesto">
+<div class="faixa" aria-hidden="true"><div><span>Upcycling alimentar</span><i>✦</i><span>Fonte de fibras</span><i>✦</i><span>Feito com propósito</span><i>✦</i><span>Upcycling alimentar</span><i>✦</i><span>Fonte de fibras</span><i>✦</i><span>Feito com propósito</span><i>✦</i><span>Upcycling alimentar</span><i>✦</i><span>Fonte de fibras</span><i>✦</i><span>Feito com propósito</span><i>✦</i><span>Upcycling alimentar</span><i>✦</i><span>Fonte de fibras</span><i>✦</i><span>Feito com propósito</span><i>✦</i></div></div>
+<section class="manifesto"><svg class="fl" data-s=".08" style="right:4%;top:8%;transform:rotate(20deg)" viewBox="0 0 80 70" aria-hidden="true"><path d="M2 66C2 26 32 4 76 4c0 42-30 62-72 62z" fill="#f5b81c"/><path d="M2 66C20 42 40 26 62 14" stroke="#f7efdd" stroke-opacity=".5" stroke-width="2" fill="none"/></svg><svg class="fl" data-s="-.06" style="left:2%;bottom:6%;transform:rotate(-30deg)" viewBox="0 0 80 70" aria-hidden="true"><path d="M2 66C2 26 32 4 76 4c0 42-30 62-72 62z" fill="#4f7a24"/><path d="M2 66C20 42 40 26 62 14" stroke="#f7efdd" stroke-opacity=".5" stroke-width="2" fill="none"/></svg>
   <div class="wrap grid">
     <h2>Parte do fruto que seria <em>descartada</em> virou farinha.</h2>
     <p>O Blendito nasceu de uma pergunta simples: dá para fazer um cookie gostoso aproveitando o que costuma sobrar? A casca do maracujá, a banana verde e a aveia responderam que sim — e o resultado cabe na palma da mão.</p>
   </div>
 </section>
+
+
+<section class="jorn" id="jornada"><div class="j-palco">
+  <div class="j-col">
+    <p class="j-tit">Do que sobra ao que nutre</p>
+    <div class="j-num" aria-hidden="true"><b id="jn">01</b><span>/ 04</span></div>
+    <div class="j-textos" id="passos">
+      <div class="passo on" data-x=".45" data-y=".58"><h2>A casca do maracujá</h2><p>A parte do fruto que costuma ir para o lixo vira farinha, com fibras solúveis e insolúveis para a massa.</p><span class="chip">Upcycling alimentar</span></div>
+      <div class="passo" data-x=".55" data-y=".48"><h2>A banana verde</h2><p>Fonte de amido resistente, que age como prebiótico. Vira a base do brigadeiro do recheio.</p><span class="chip">Base do recheio</span></div>
+      <div class="passo" data-x=".36" data-y=".69"><h2>A aveia</h2><p>Rica em beta-glucanas, um tipo de fibra. Completa o blend com o trigo e dá corpo à massa.</p><span class="chip">Fibras na massa</span></div>
+      <div class="passo" data-x=".56" data-y=".80"><h2>O cookie</h2><p>Tudo isso junto num cookie recheado de brigadeiro, com cara de indulgência.</p><span class="chip">Porção de 70 g</span></div>
+    </div>
+    <ul class="j-nav" id="jnav" aria-label="Ingredientes"><li><button type="button" data-i="0" class="on">Maracujá</button></li><li><button type="button" data-i="1">Banana</button></li><li><button type="button" data-i="2">Aveia</button></li><li><button type="button" data-i="3">Cookie</button></li></ul>
+  </div>
+  <div class="j-lente" id="lente" aria-hidden="true"><div class="j-fotos"><img class="on" src="assets/ing-maracuja.webp" alt="" width="900" height="900"><img src="assets/ing-banana.webp" alt="" width="900" height="900" loading="lazy"><img src="assets/ing-aveia.webp" alt="" width="900" height="900" loading="lazy"><img src="assets/ing-cookie.webp" alt="" width="900" height="900" loading="lazy"></div></div>
+</div></section>
+
+<section class="cenav" id="cena-video"><div class="cv-palco">
+  <video id="cv" src="assets/video-scrub.mp4" poster="assets/poster.jpg" muted playsinline preload="auto" aria-label="Uma senhora abre a caixa de Blendito Cookies"></video>
+  <div class="cv-leg"><h2 id="cv-t">Abra <em>aqui.</em></h2><p id="cv-d">Role devagar e acompanhe a cena.</p></div>
+</div></section>
+
 
 <section class="ing" id="ingredientes">
   <div class="wrap">
@@ -185,7 +316,7 @@ section{position:relative}
 
 <section class="recheio">
   <div class="wrap">
-    <img src="assets/pacote.jpg" alt="Pacote de Blendito Cookies com cookies partidos mostrando o recheio de brigadeiro" loading="lazy" width="720" height="720">
+    <img src="assets/recheio.webp" alt="Close de um cookie partido ao meio, com o recheio de brigadeiro escorrendo" loading="lazy" width="1000" height="1250">
     <div>
       <h2>O recheio que ninguém espera de um cookie com fibras.</h2>
       <p>Por dentro, brigadeiro cremoso feito com biomassa de banana verde e leite vegetal. Por fora, uma massa de mix de farinhas com textura de cookie de verdade.</p>
@@ -202,6 +333,7 @@ section{position:relative}
   <div class="wrap">
     <h2>O nome vem da mistura.</h2>
     <p class="citacao">Blendito: o blend de farinhas que faz do cookie o que ele é.</p>
+    <img class="emp-img" src="assets/empresa.webp" alt="Mãos misturando a massa do cookie numa bancada, ao lado de aveia, farinha e maracujá" loading="lazy" width="1200" height="900">
     <div>
       <p>A Blendito Cookies nasceu no Departamento de Engenharia de Alimentos da UFRN, em Natal, com uma proposta de inovação para o mercado de panificação: unir sabor, praticidade e ingredientes que fazem bem ao planeta e ao prato.</p>
       <p>Cookies recheados são os que mais crescem entre os biscoitos no Brasil, mas ainda há poucas opções com fibras e ingredientes funcionais. É nesse espaço que o Blendito quer estar.</p>
@@ -211,7 +343,7 @@ section{position:relative}
 
 <section class="emb">
   <div class="wrap">
-    <img src="assets/caixa.webp" alt="Caixa de Blendito Cookies em verde, amarelo e creme, com a indicação Abra aqui" loading="lazy" width="1100" height="617">
+    <img src="assets/embalagem.webp" alt="Caixa de papel-cartão aberta, vista de cima, com papel-manteiga e dois cookies, um deles partido" loading="lazy" width="1600" height="900">
     <div>
       <h2>Uma caixa pensada do começo ao fim.</h2>
       <ul>
@@ -225,7 +357,9 @@ section{position:relative}
 </section>
 </main>
 
-<footer class="final">
+<section class="band" aria-label="Pausa com Blendito"><img src="assets/final.webp" alt="Cookie recheado partido sobre um prato, ao lado de uma xícara de café" loading="lazy" width="1600" height="900"><h2>Pronto para a primeira mordida?</h2></section>
+
+<footer class="final"><svg class="fl" data-s="0.07" style="left:5%;top:14%" viewBox="0 0 80 70" aria-hidden="true"><path d="M2 66C2 26 32 4 76 4c0 42-30 62-72 62z" fill="#f5b81c"/><path d="M2 66C20 42 40 26 62 14" stroke="#f7efdd" stroke-opacity=".5" stroke-width="2" fill="none"/></svg><svg class="fl" data-s="-0.05" style="right:4%;bottom:10%" viewBox="0 0 80 70" aria-hidden="true"><path d="M2 66C2 26 32 4 76 4c0 42-30 62-72 62z" fill="#4f7a24"/><path d="M2 66C20 42 40 26 62 14" stroke="#f7efdd" stroke-opacity=".5" stroke-width="2" fill="none"/></svg>
   <div class="wrap">
     <img src="assets/logo.png" alt="Blendito Cookies" width="900" height="487" loading="lazy">
     <h2>Gostou? Conta pra alguém.</h2>
@@ -237,6 +371,7 @@ section{position:relative}
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 /* Edite aqui: preencha para exibir os botões de contato */
 const LINKS = { instagram: "", whatsapp: "" };
@@ -257,12 +392,7 @@ dots.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i)));
 pick(0);
 
 /* Som do vídeo */
-const v=document.getElementById('video'), som=document.getElementById('som');
-som.addEventListener('click',()=>{ v.muted=!v.muted; som.setAttribute('aria-pressed',!v.muted); som.setAttribute('aria-label',v.muted?'Ligar o som do vídeo':'Desligar o som do vídeo'); if(!v.muted) v.play().catch(()=>{}); });
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduz){ v.removeAttribute('autoplay'); v.pause(); }
-/* Pausa o vídeo fora da tela para poupar bateria e dados */
-new IntersectionObserver(([e])=>{ if(reduz) return; e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); },{threshold:.2}).observe(v);
 
 /* Paralaxe suave na foto dos ingredientes */
 const cena=document.getElementById('cena'), foto=cena.querySelector('img');
@@ -283,6 +413,53 @@ cb.addEventListener('click',async()=>{
   const dados={ title:'Blendito Cookies', text:'Inovação que nutre, com sabor e propósito.', url:location.href };
   try{ if(navigator.share){ await navigator.share(dados); } else { await navigator.clipboard.writeText(location.href); cb.textContent='Link copiado'; setTimeout(()=>cb.textContent='Compartilhar esta página',2200); } }catch(e){}
 });
+
+/* ===== V2: rolagem ===== */
+(function(){
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const prog=(el)=>{const r=el.getBoundingClientRect();return clamp(-r.top/(el.offsetHeight-innerHeight))};
+  const man=document.querySelector('.manifesto'), mp=man.querySelector('p');
+  mp.innerHTML=mp.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ');
+  const words=[...mp.querySelectorAll('.w')];
+  if(reduz){ man.classList.add('vis'); return; }
+  const bar=document.getElementById('prog');
+  const jorn=document.getElementById('jornada'), lente=document.getElementById('lente'), passos=[...document.querySelectorAll('.passo')];
+  const S=3.6, IH=S*.5625; let idx=-1;
+  const pos=(f,s,ih)=>clamp((ih*f-.5)/(ih-1))*100;
+  const fotos=[...document.querySelectorAll('#lente img')];
+  const jn=document.getElementById('jn'), nb=[...document.querySelectorAll('#jnav button')];
+  nb.forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.i; scrollTo({top:jorn.offsetTop+(i+.5)/4*(jorn.offsetHeight-innerHeight),behavior:'smooth'}); }));
+  function passo(i){ if(i===idx) return; idx=i; passos.forEach((p,k)=>p.classList.toggle('on',k===i)); jn.textContent='0'+(i+1); nb.forEach((b,k)=>b.classList.toggle('on',k===i)); lente.classList.remove('pop'); void lente.offsetWidth; lente.classList.add('pop');
+    fotos.forEach((f,k)=>f.classList.toggle('on',k===i)); }
+  function tick(){
+    bar.style.transform='scaleX('+clamp(scrollY/(document.documentElement.scrollHeight-innerHeight))+')';
+    const r=mp.getBoundingClientRect(), q=clamp((innerHeight*.85-r.top)/(innerHeight*.6)), n=Math.round(q*words.length);
+    words.forEach((w,k)=>w.classList.toggle('on',k<n));
+    if(r.top<innerHeight*.7) man.classList.add('vis');
+    passo(Math.min(3,Math.floor(prog(jorn)*4)));
+  }
+  let t=false; addEventListener('scroll',()=>{ if(t) return; t=true; requestAnimationFrame(()=>{tick();t=false}); },{passive:true}); addEventListener('resize',tick); passo(0); tick();
+})();
+
+/* ===== V3 ===== */
+(function(){
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const cv=document.getElementById('cv'), sec=document.getElementById('cena-video'), t=document.getElementById('cv-t'), d=document.getElementById('cv-d');
+  const hv=document.getElementById('hv'); if(!reduz) hv.addEventListener('canplay',()=>hv.classList.add('ok'),{once:true});
+  if(reduz){ cv.controls=true; return; }
+  if(window.Lenis){ const L=new Lenis({lerp:.1}); (function raf(ts){L.raf(ts);requestAnimationFrame(raf)})(0); }
+  const fls=[...document.querySelectorAll('.fl[data-s]')];
+  let tgt=0,cur=0,fase=-1;
+  const txt=[['Abra <em>aqui.</em>','Role devagar e acompanhe a cena.'],['Puxe a <em>aba.</em>','A caixa abre sem tesoura.'],['Hora do <em>cookie.</em>','Recheio de brigadeiro de banana verde.']];
+  function loop(){
+    const r=sec.getBoundingClientRect(), p=clamp(-r.top/(sec.offsetHeight-innerHeight)), dur=cv.duration;
+    if(dur){ tgt=p*dur; cur+=(tgt-cur)*.18; if(Math.abs(cv.currentTime-cur)>.02) cv.currentTime=cur; }
+    const f=Math.min(2,Math.floor(p*3)); if(f!==fase){ fase=f; t.innerHTML=txt[f][0]; d.textContent=txt[f][1]; }
+    fls.forEach(el=>{ const q=el.parentElement.getBoundingClientRect(); el.style.translate='0 '+(q.top*el.dataset.s)+'px'; });
+    requestAnimationFrame(loop);
+  }
+  cv.addEventListener('loadedmetadata',()=>{cv.currentTime=0.01}); loop();
+})();
 </script>
 </body>
 </html>
