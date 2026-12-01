@@ -220,7 +220,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 .hero-bg i,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
 .hero-bg i{opacity:0;animation:kb 21s linear infinite}
 .hero-bg i:nth-child(2){animation-delay:7s}.hero-bg i:nth-child(3){animation-delay:14s}
-.hero-bg video{opacity:0;transition:opacity 1.2s}.hero-bg video.ok{opacity:1}
+.hero-bg video{opacity:1}
 @keyframes kb{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
 .hero-logo{filter:brightness(0) invert(.93) sepia(.25);width:min(62%,300px);margin:0 auto 1.4rem}
 .hero-eye{font:600 .85rem var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--maracuja);margin-bottom:1rem}
@@ -236,6 +236,9 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (min-width:860px){.hero-copy{text-align:left}.hero-logo{margin-inline:0}.hero-btns{justify-content:flex-start}.hero .wrap{grid-template-columns:1.15fr .85fr}}
 @media (max-width:859px){.arco{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-bg i{animation:none}.hero-bg i:first-child{opacity:1}.hero-bg video{display:none}.cue span{animation:none}}
+
+/* ===== V10: topo só com vídeo ===== */
+@media (min-width:860px){.hero .wrap{grid-template-columns:minmax(0,740px)}}
 </style>
 </head>
 <body>
@@ -244,18 +247,14 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 <header class="hero">
   <div class="hero-bg" aria-hidden="true">
     <i style="background-image:url(assets/cena.jpg)"></i><i style="background-image:url(assets/final.webp)"></i><i style="background-image:url(assets/embalagem.webp)"></i>
-    <video id="hv" autoplay muted loop playsinline preload="auto"><source src="assets/hero-video.mp4" type="video/mp4"></video>
+    <video id="hv" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" disablepictureinpicture><source src="assets/hero-video.mp4" type="video/mp4"></video>
   </div>
   <div class="wrap">
     <div class="hero-copy">
       <img class="hero-logo" src="assets/logo.png" alt="Blendito Cookies" width="900" height="487">
-      <p class="hero-eye">Engenharia de Alimentos · UFRN</p>
       <h1>Inovação que nutre, com sabor e <em>propósito.</em></h1>
       <p>Um cookie recheado de brigadeiro de banana verde, com farinha da casca do maracujá, aveia e trigo.</p>
-      <div class="hero-btns"><a class="hero-cta" href="#ingredientes">Conheça o Blendito</a><a class="hero-cta ghost" href="#jornada">Veja de onde vem</a></div>
-    </div>
-    <div class="arco">
-      <img src="assets/hero.webp" alt="Pacote de Blendito Cookies ao lado de cookies recheados, maracujá e aveia" width="720" height="720" fetchpriority="high">
+      <div class="hero-btns"><a class="hero-cta" href="#jornada">Conheça o Blendito</a><a class="hero-cta ghost" href="#recheio">Veja o recheio</a></div>
     </div>
   </div>
   <a class="cue" href="#jornada" aria-label="Role para continuar"><span></span></a>
@@ -278,11 +277,11 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
     <div class="j-num" aria-hidden="true"><b id="jn">01</b><span>/ 04</span></div>
     <div class="j-textos" id="passos">
       <div class="passo on" data-x=".45" data-y=".58"><h2>A casca do maracujá</h2><p>A parte do fruto que costuma ir para o lixo vira farinha, com fibras solúveis e insolúveis para a massa.</p><span class="chip">Upcycling alimentar</span></div>
-      <div class="passo" data-x=".55" data-y=".48"><h2>A banana verde</h2><p>Fonte de amido resistente, que age como prebiótico. Vira a base do brigadeiro do recheio.</p><span class="chip">Base do recheio</span></div>
-      <div class="passo" data-x=".36" data-y=".69"><h2>A aveia</h2><p>Rica em beta-glucanas, um tipo de fibra. Completa o blend com o trigo e dá corpo à massa.</p><span class="chip">Fibras na massa</span></div>
-      <div class="passo" data-x=".56" data-y=".80"><h2>O cookie</h2><p>Tudo isso junto num cookie recheado de brigadeiro, com cara de indulgência.</p><span class="chip">Porção de 70 g</span></div>
+      <div class="passo" data-x=".55" data-y=".48"><h2>A banana verde</h2><p>Fonte de amido resistente, que age como prebiótico. Aqui ela vira a base do brigadeiro do recheio.</p><span class="chip">Prebiótico</span></div>
+      <div class="passo" data-x=".36" data-y=".69"><h2>A aveia</h2><p>Rica em beta-glucanas, um tipo de fibra. Completa o blend com trigo e maracujá e dá corpo à massa.</p><span class="chip">Fibras</span></div>
+      <div class="passo" data-x=".56" data-y=".80"><h2>O recheio de brigadeiro</h2><p>Biomassa de banana verde com leite vegetal de coco: sabor de brigadeiro sem abrir mão do propósito.</p><span class="chip">Cremoso por dentro</span></div>
     </div>
-    <ul class="j-nav" id="jnav" aria-label="Ingredientes"><li><button type="button" data-i="0" class="on">Maracujá</button></li><li><button type="button" data-i="1">Banana</button></li><li><button type="button" data-i="2">Aveia</button></li><li><button type="button" data-i="3">Cookie</button></li></ul>
+    <ul class="j-nav" id="jnav" aria-label="Ingredientes"><li><button type="button" data-i="0" class="on">Maracujá</button></li><li><button type="button" data-i="1">Banana</button></li><li><button type="button" data-i="2">Aveia</button></li><li><button type="button" data-i="3">Recheio</button></li></ul>
   </div>
   <div class="j-lente" id="lente" aria-hidden="true"><div class="j-fotos"><img class="on" src="assets/ing-maracuja.webp" alt="" width="900" height="900"><img src="assets/ing-banana.webp" alt="" width="900" height="900" loading="lazy"><img src="assets/ing-aveia.webp" alt="" width="900" height="900" loading="lazy"><img src="assets/ing-cookie.webp" alt="" width="900" height="900" loading="lazy"></div></div>
 </div></section>
@@ -293,28 +292,7 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 </div></section>
 
 
-<section class="ing" id="ingredientes">
-  <div class="wrap">
-    <header>
-      <h2>Toque nos pontos e descubra o que há no cookie.</h2>
-      <p>Três ingredientes principais trazem fibras para dentro de um snack que parece indulgência.</p>
-    </header>
-    <div class="cena" id="cena" role="tablist" aria-label="Ingredientes do Blendito">
-      <img src="assets/cena.jpg" alt="Cookies Blendito ao lado de maracujá, bananas verdes, aveia e trigo" loading="lazy" width="1600" height="900">
-      <button class="dot" role="tab" aria-selected="true" aria-controls="painel" data-i="0" style="left:44.6%;top:58%" aria-label="Casca de maracujá">1</button>
-      <button class="dot" role="tab" aria-selected="false" aria-controls="painel" data-i="1" style="left:55%;top:48%" aria-label="Banana verde">2</button>
-      <button class="dot" role="tab" aria-selected="false" aria-controls="painel" data-i="2" style="left:35.7%;top:69%" aria-label="Aveia">3</button>
-      <button class="dot" role="tab" aria-selected="false" aria-controls="painel" data-i="3" style="left:56%;top:80%" aria-label="Recheio">4</button>
-    </div>
-    <div class="painel" id="painel" role="tabpanel" aria-live="polite">
-      <h3 id="p-t"></h3>
-      <p id="p-d"></p>
-      <span class="tag" id="p-g"></span>
-    </div>
-  </div>
-</section>
-
-<section class="recheio">
+<section class="recheio" id="recheio">
   <div class="wrap">
     <img src="assets/recheio.webp" alt="Close de um cookie partido ao meio, com o recheio de brigadeiro escorrendo" loading="lazy" width="1000" height="1250">
     <div>
@@ -376,32 +354,8 @@ html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 /* Edite aqui: preencha para exibir os botões de contato */
 const LINKS = { instagram: "", whatsapp: "" };
 
-/* Ingredientes */
-const ING = [
-  { t:"Farinha da casca de maracujá", d:"Feita com a casca, a parte do fruto que costuma ir para o lixo. Traz fibras solúveis e insolúveis para a massa.", g:"Upcycling alimentar" },
-  { t:"Biomassa de banana verde", d:"Fonte de amido resistente, que age como prebiótico. Aqui ela vira a base do brigadeiro do recheio.", g:"Prebiótico" },
-  { t:"Aveia", d:"Rica em beta-glucanas, um tipo de fibra. Completa o blend com trigo e maracujá e dá corpo à massa.", g:"Fibras" },
-  { t:"Brigadeiro com leite vegetal", d:"O recheio cremoso combina a biomassa de banana verde com leite vegetal de coco, para um sabor de brigadeiro sem abrir mão do propósito.", g:"Cremoso por dentro" }
-];
-const dots=[...document.querySelectorAll('.dot')], T=document.getElementById('p-t'), D=document.getElementById('p-d'), G=document.getElementById('p-g');
-function pick(i){
-  dots.forEach((b,k)=>b.setAttribute('aria-selected',k===i));
-  T.textContent=ING[i].t; D.textContent=ING[i].d; G.textContent=ING[i].g;
-}
-dots.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i)));
-pick(0);
-
 /* Som do vídeo */
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Paralaxe suave na foto dos ingredientes */
-const cena=document.getElementById('cena'), foto=cena.querySelector('img');
-if(!reduz){
-  let ticking=false;
-  addEventListener('scroll',()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{
-    const r=cena.getBoundingClientRect(), p=(r.top+r.height/2-innerHeight/2)/innerHeight;
-    foto.style.transform='translateY('+(p*-5).toFixed(2)+'%)'; ticking=false; }); },{passive:true});
-}
 
 /* Botões de contato e compartilhar */
 const acoes=document.getElementById('acoes');
@@ -445,8 +399,13 @@ cb.addEventListener('click',async()=>{
 (function(){
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
   const cv=document.getElementById('cv'), sec=document.getElementById('cena-video'), t=document.getElementById('cv-t'), d=document.getElementById('cv-d');
-  const hv=document.getElementById('hv'); if(!reduz) hv.addEventListener('canplay',()=>hv.classList.add('ok'),{once:true});
+  const hv=document.getElementById('hv'); hv.muted=true; hv.defaultMuted=true;
+  const tocar=v=>()=>{ const r=v.play(); if(r&&r.catch) r.catch(()=>{}); };
+  if(!reduz){ tocar(hv)(); ['touchstart','click','scroll'].forEach(e=>addEventListener(e,tocar(hv),{once:true,passive:true})); }
   if(reduz){ cv.controls=true; return; }
+  /* celulares só carregam o vídeo depois de um toque: prepara o vídeo da cena */
+  const prep=()=>{ const r=cv.play(); if(r&&r.then) r.then(()=>cv.pause()).catch(()=>{}); };
+  ['touchstart','scroll'].forEach(e=>addEventListener(e,prep,{once:true,passive:true}));
   if(window.Lenis){ const L=new Lenis({lerp:.1}); (function raf(ts){L.raf(ts);requestAnimationFrame(raf)})(0); }
   const fls=[...document.querySelectorAll('.fl[data-s]')];
   let tgt=0,cur=0,fase=-1;
